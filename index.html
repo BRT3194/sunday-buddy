@@ -27,7 +27,7 @@
     h1 span {display:block;font-size:.58em;margin-top:.4rem;letter-spacing:-.035em}
     p,figcaption {color:var(--muted)}
     figure {overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:var(--panel)}
-    img {display:block;width:100%;height:auto}
+    img,video {display:block;width:100%;height:auto}
     figcaption {padding:.65rem 1rem;font-size:.92rem}
     section {margin-top:2.5rem}
     h2 {font-size:1.6rem;line-height:1.25;margin-bottom:.75rem}
@@ -54,6 +54,17 @@
     footer a {color:var(--gold)}
   </style>
   <script src="join-links.js" defer></script>
+  <script>
+    // Autoplay muted; with reduced motion, stay on the poster and let the reader start it.
+    addEventListener('DOMContentLoaded', () => {
+      const video = document.getElementById('gameplay');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        video.controls = true;
+      }
+    });
+  </script>
 </head>
 <body>
   <main>
@@ -68,7 +79,9 @@
     </header>
 
     <figure>
-      <img src="werewolf-tester.png" width="1440" height="624" alt="피의 성채 2웨이브에서 테스터 캐릭터가 놓은 폭탄의 불꽃이 늑대인간에게 닿는 실제 게임 화면">
+      <video id="gameplay" src="werewolf-tester.mp4" poster="werewolf-tester.png" width="1440" height="624" autoplay muted loop playsinline preload="auto" aria-label="피의 성채 2웨이브에서 테스터 캐릭터가 놓은 폭탄의 불꽃이 늑대인간에게 닿고, 늑대인간이 웅크렸다가 추격 도약하는 실제 게임 플레이 영상">
+        <img src="werewolf-tester.png" width="1440" height="624" alt="피의 성채 2웨이브에서 테스터 캐릭터가 놓은 폭탄의 불꽃이 늑대인간에게 닿는 실제 게임 화면">
+      </video>
       <figcaption class="media-caption">
         <span>실제 플레이 · 피의 성채 늑대인간전</span>
         <a href="werewolf-tester.gif" target="_blank" rel="noopener">전투 GIF 보기 · 5초</a>
