@@ -1,5 +1,5 @@
 // Set this to the opt-in URL confirmed on the published closed track.
-const closedTestOptIn = '';
+const closedTestOptIn = 'https://play.google.com/apps/testing/com.sundaybuddy.bomb';
 
 function validateLink(value, origin, pathPrefix) {
   try {
